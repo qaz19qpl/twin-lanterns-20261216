@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<meta name="description" content="Twin Lanterns: a spot-the-difference game across eight hand-painted scenes. Two near-identical pictures, a handful of sneaky changes, one ticking clock.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======================= Level map / title ======================= -->
+  <section id="screen-map" class="screen">
+    <header class="hero">
+      <div class="hero-lanterns" aria-hidden="true">
+        <span class="hero-lantern left"></span>
+        <span class="hero-lantern right"></span>
+      </div>
+      <h1>Twin Lanterns</h1>
+      <p class="tagline">Spot the difference across eight painted scenes.<br>
+      Two near-identical pictures — a handful of sneaky changes — one ticking clock.</p>
+      <div class="hero-stats">
+        <span id="map-total-stars" class="hero-stat">★ 0 / 24</span>
+        <span id="map-total-score" class="hero-stat">Best total 0</span>
+        <button id="map-mute" class="chip-btn" type="button">Sound: on</button>
+      </div>
+    </header>
+    <div id="level-grid" class="level-grid" role="list"></div>
+    <footer class="howto">
+      <div><strong>Click</strong> either picture where it changed</div>
+      <div><strong>Wrong tap</strong> costs 5 seconds</div>
+      <div><strong>Hint</strong> rings one difference, −150 pts</div>
+      <div><strong>Keys</strong> arrows + Enter, Tab switches picture, H hint, P pause</div>
+    </footer>
+  </section>
+
+  <!-- ======================= Play screen ======================= -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <button id="btn-back" class="chip-btn" type="button">← Scenes</button>
+      <div class="hud-title">
+        <div id="hud-level-name">Lighthouse Cove</div>
+        <div id="hud-level-sub">Dusk settles over the harbour</div>
+      </div>
+      <div id="hud-counter" class="counter-pill" aria-live="polite">
+        <span id="counter-found">0</span><span class="counter-sep">/</span><span id="counter-total">6</span>
+        <span class="counter-label">found · <b id="counter-left">6</b> left</span>
+      </div>
+      <div class="hud-score">
+        <div class="hud-score-label">Score</div>
+        <div id="hud-score-value">0</div>
+      </div>
+      <button id="btn-hint" class="chip-btn gold" type="button">Hint ×3</button>
+      <button id="btn-pause" class="chip-btn" type="button">Pause</button>
+      <button id="btn-mute" class="chip-btn" type="button">Sound: on</button>
+    </header>
+
+    <div class="timer-row">
+      <span id="timer-text">2:30</span>
+      <div class="timer-track"><div id="timer-bar"></div></div>
+      <span id="combo-text" class="combo"></span>
+    </div>
+
+    <div class="panels">
+      <figure class="panel-card">
+        <figcaption><span class="panel-tag original">Original</span></figcaption>
+        <div class="canvas-wrap">
+          <canvas id="canvas-left" width="800" height="600" tabindex="0"
+                  aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+        </div>
+      </figure>
+      <figure class="panel-card">
+        <figcaption><span class="panel-tag changed">Changed</span></figcaption>
+        <div class="canvas-wrap">
+          <canvas id="canvas-right" width="800" height="600" tabindex="0"
+                  aria-label="Changed picture. Click a difference, or use arrow keys and Enter."></canvas>
+        </div>
+      </figure>
+    </div>
+
+    <footer class="play-footer">
+      <div id="progress-dots" class="progress-dots" aria-hidden="true"></div>
+      <div id="message" class="message" aria-live="polite">Find every change before the lanterns dim.</div>
+      <div class="mistakes">Mistakes <b id="mistake-count">0</b></div>
+    </footer>
+
+    <!-- Overlays -->
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h2 id="overlay-title">Scene complete!</h2>
+        <div id="overlay-stars" class="overlay-stars">★★★</div>
+        <p id="overlay-text"></p>
+        <div id="overlay-stats" class="overlay-stats"></div>
+        <div class="overlay-buttons">
+          <button id="overlay-primary" class="big-btn gold" type="button">Next scene →</button>
+          <button id="overlay-secondary" class="big-btn" type="button">Replay</button>
+          <button id="overlay-map" class="big-btn" type="button">All scenes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
