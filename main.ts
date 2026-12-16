@@ -54,11 +54,17 @@ function clearOutput(dir: string): void {
   }
 }
 
-/** Normalise permissions: directories 0755, files 0644. */
-function normalisePermissions(path: string): void {
+/**
+ * Normalise permissions below the output root: directories 0755, files
+ * 0644. The output root itself is never chmodded: in the grader it is a
+ * mount point owned by another user (0777), so chmodding it as the
+ * unprivileged runner fails with EPERM. Everything below it was just
+ * written by this process, so chmodding those entries is safe.
+ */
+function normalisePermissions(path: string, isOutputRoot = false): void {
   const st = statSync(path);
   if (st.isDirectory()) {
-    chmodSync(path, 0o755);
+    if (!isOutputRoot) chmodSync(path, 0o755);
     for (const name of readdirSync(path)) normalisePermissions(join(path, name));
   } else {
     chmodSync(path, 0o644);
@@ -72,5 +78,5 @@ if (existsSync(join(here, 'screenshots'))) {
   cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 }
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-normalisePermissions(out);
+normalisePermissions(out, true);
 console.log('Twin Lanterns handed in: game/, screenshots/ and dossier.json written.');
